@@ -1,0 +1,19 @@
+{
+  "name": "selfaudit-local-finance",
+  "displayName": "SelfAudit Local Finance",
+  "version": "0.2.0",
+  "description": "100% offline, zero-Plaid personal finance MCP server & skill from selfaudit.org. Detects recurring subscriptions, flags sneaky subscription price hikes, and summarizes monthly cashflow locally from exported bank/card CSV files.",
+  "author": {
+    "name": "SelfAudit (Revhance Inc.)",
+    "url": "https://selfaudit.org"
+  },
+  "homepage": "https://selfaudit.org",
+  "repository": "https://github.com/synsur/selfaudit-mcp",
+  "license": "MIT",
+  "mcpServers": {
+    "selfaudit": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server.py"]
+    }
+  }
+}

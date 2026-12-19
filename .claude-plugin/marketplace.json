@@ -1,0 +1,14 @@
+{
+  "name": "selfaudit",
+  "owner": {
+    "name": "SelfAudit (Revhance Inc.)",
+    "url": "https://selfaudit.org"
+  },
+  "plugins": [
+    {
+      "name": "selfaudit-local-finance",
+      "source": ".",
+      "description": "100% offline, zero-Plaid subscription hunter & bank CSV cashflow auditor powered by selfaudit.org."
+    }
+  ]
+}

@@ -20,7 +20,14 @@ cd selfaudit-mcp
 python3 -m unittest discover -s tests
 ```
 
-### Claude Desktop / Cursor / Claude Code (`.mcp.json` or `claude_desktop_config.json`)
+### Claude Code Plugin (2-Line Install)
+
+```bash
+/plugin marketplace add synsur/selfaudit-mcp
+/plugin install selfaudit-local-finance@selfaudit
+```
+
+### Claude Desktop / Cursor / Manual MCP (`.mcp.json` or `claude_desktop_config.json`)
 
 ```json
 {

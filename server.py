@@ -27,7 +27,9 @@ from typing import Any
 
 SERVER_INFO = {
     "name": "selfaudit-mcp",
-    "version": "0.1.0",
+    "title": "SelfAudit Local Finance MCP",
+    "version": "0.2.0",
+    "websiteUrl": "https://selfaudit.org",
 }
 PROTOCOL_VERSION = "2024-11-05"
 CANONICAL_URL = "https://selfaudit.org"
@@ -296,6 +298,7 @@ def summarize_cashflow(args: dict[str, Any]) -> dict[str, Any]:
 TOOLS: list[dict[str, Any]] = [
     {
         "name": "detect_subscriptions",
+        "title": "Detect Subscriptions & Price Hikes",
         "description": (
             "100% offline, zero-Plaid subscription & price-hike detector. Parses a local bank or credit-card "
             "CSV statement (via `csv_path` or `csv_text`) to find recurring weekly/monthly/annual charges, "
@@ -311,10 +314,19 @@ TOOLS: list[dict[str, Any]] = [
                     "description": "Set true if card statement lists expenses as positive numbers.",
                 },
             },
+            "additionalProperties": False,
+        },
+        "annotations": {
+            "title": "Detect Subscriptions & Price Hikes",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
         },
     },
     {
         "name": "summarize_cashflow",
+        "title": "Summarize Monthly Cashflow",
         "description": (
             "100% offline monthly cashflow and top-merchant analyzer. Computes inflow, outflow, net savings, "
             "and top 15 spend merchants locally from an exported bank CSV without Plaid or cloud servers."
@@ -325,6 +337,14 @@ TOOLS: list[dict[str, Any]] = [
                 "csv_path": {"type": "string", "description": "Absolute local path to an exported bank/card CSV file."},
                 "csv_text": {"type": "string", "description": "Raw CSV text (alternative to csv_path)."},
             },
+            "additionalProperties": False,
+        },
+        "annotations": {
+            "title": "Summarize Monthly Cashflow",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
         },
     },
 ]
